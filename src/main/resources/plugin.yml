@@ -1,0 +1,9 @@
+name: ${pluginName}
+version: ${version}
+main: ${mainClass}
+api-version: '26.3'
+description: Classroom Java 25 wand plugin for ${studentName}
+commands:
+  ${commandName}:
+    description: Summons ${studentName}'s custom magic wand!
+    usage: /${commandName}
