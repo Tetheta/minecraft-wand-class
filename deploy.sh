@@ -48,7 +48,12 @@ curl --fail --silent --show-error --insecure \
 
 if [ -n "${MC_RCON_HOST:-}" ] && [ -n "${MC_RCON_PASS:-}" ]; then
   echo "==> Reloading ${PLUGIN_NAME} via RCON..."
-  python3 scripts/rcon.py "plugman reload ${PLUGIN_NAME}" || python3 scripts/rcon.py "plugman load ${JAR_BASENAME%.jar}" || true
+  RCON_OUT=$(python3 scripts/rcon.py "plugman reload ${PLUGIN_NAME}" 2>&1 || true)
+  echo "$RCON_OUT"
+  if echo "$RCON_OUT" | grep -qiE "not a valid plugin|cannot find|not loaded|does not exist"; then
+    echo "==> First-time deploy detected; loading ${JAR_BASENAME%.jar}..."
+    python3 scripts/rcon.py "plugman load ${JAR_BASENAME%.jar}" || true
+  fi
 else
   echo "==> Skipping RCON reload (MC_RCON_HOST / MC_RCON_PASS not set)."
 fi
